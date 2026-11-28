@@ -58,7 +58,7 @@ def render_cask(version, checksums):
     sha256 arm:   "{checksums["arm"]}",
            intel: "{checksums["intel"]}"
 
-    url "https://github.com/{REPOSITORY}/releases/download/v#{{version}}/Biolaris-Media_#{{version}}_darwin-#{{arch}}.dmg"
+    url "https://github.com/{REPOSITORY}/releases/download/v#{{version}}/biolaris-media_#{{version}}_darwin-#{{arch}}.dmg"
     name "Biolaris Media"
     desc "Desktop media conversion and compression tools"
     homepage "https://github.com/{REPOSITORY}"
@@ -93,14 +93,14 @@ def render_cask(version, checksums):
     version "{version}"
     sha256 "{checksums["linux"]}"
 
-    url "https://github.com/{REPOSITORY}/releases/download/v#{{version}}/Biolaris-Media_#{{version}}_linux-x86_64.AppImage"
+    url "https://github.com/{REPOSITORY}/releases/download/v#{{version}}/biolaris-media_#{{version}}_linux-x86_64.AppImage"
     name "Biolaris Media"
     desc "Desktop media conversion and compression tools"
     homepage "https://github.com/{REPOSITORY}"
 
     depends_on arch: :x86_64
 
-    app_image "Biolaris-Media_#{{version}}_linux-x86_64.AppImage", target: "Biolaris-Media.AppImage"
+    app_image "biolaris-media_#{{version}}_linux-x86_64.AppImage", target: "Biolaris-Media.AppImage"
   end
 end
 '''
@@ -136,7 +136,7 @@ def main():
         ("linux", "linux-x86_64"),
     ):
         extension = "AppImage" if architecture == "linux" else "dmg"
-        asset_name = f"Biolaris-Media_{version}_{suffix}.{extension}"
+        asset_name = f"biolaris-media_{version}_{suffix}.{extension}"
         asset = assets.get(asset_name)
         if asset is None:
             raise ValueError(f"Release {tag} is missing required asset {asset_name}")
