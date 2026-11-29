@@ -30,11 +30,11 @@ cask "biolaris-media" do
               delete: "~/Library/LaunchAgents/dev.biolaris-media.app.plist"
 
     zap trash: [
-      "~/Library/Application Support/io.github.bspitalieri.biolaris-media",
-      "~/Library/Caches/io.github.bspitalieri.biolaris-media",
-      "~/Library/Preferences/io.github.bspitalieri.biolaris-media.plist",
-      "~/Library/Saved Application State/io.github.bspitalieri.biolaris-media.savedState",
-      "~/Library/WebKit/io.github.bspitalieri.biolaris-media",
+      "~/Library/Application Support/io.github.bispitalieri.biolaris-media",
+      "~/Library/Caches/io.github.bispitalieri.biolaris-media",
+      "~/Library/Preferences/io.github.bispitalieri.biolaris-media.plist",
+      "~/Library/Saved Application State/io.github.bispitalieri.biolaris-media.savedState",
+      "~/Library/WebKit/io.github.bispitalieri.biolaris-media",
     ]
   end
   on_linux do
