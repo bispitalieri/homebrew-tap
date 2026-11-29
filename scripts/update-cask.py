@@ -78,8 +78,8 @@ def render_cask(version, checksums):
           must_succeed: false
     end
 
-    uninstall quit:   "dev.biolaris-media.app",
-              delete: "~/Library/LaunchAgents/dev.biolaris-media.app.plist"
+    uninstall quit:   "io.github.bispitalieri.biolaris-media",
+              delete: "~/Library/LaunchAgents/io.github.bispitalieri.biolaris-media.plist"
 
     zap trash: [
       "~/Library/Application Support/io.github.bispitalieri.biolaris-media",
