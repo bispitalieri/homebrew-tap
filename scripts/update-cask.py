@@ -52,7 +52,7 @@ def asset_checksum(asset, expected_name):
 def render_cask(version, checksums):
     return f'''cask "biolaris-media" do
   on_macos do
-    arch arm: "aarch64", intel: "x86_64"
+    arch arm: "aarch64", intel: "x64"
 
     version "{version}"
     sha256 arm:   "{checksums["arm"]}",
@@ -82,25 +82,25 @@ def render_cask(version, checksums):
               delete: "~/Library/LaunchAgents/dev.biolaris-media.app.plist"
 
     zap trash: [
-      "~/Library/Application Support/dev.biolaris-media.app",
-      "~/Library/Caches/dev.biolaris-media.app",
-      "~/Library/Preferences/dev.biolaris-media.app.plist",
-      "~/Library/Saved Application State/dev.biolaris-media.app.savedState",
-      "~/Library/WebKit/dev.biolaris-media.app",
+      "~/Library/Application Support/io.github.bispitalieri.biolaris-media",
+      "~/Library/Caches/io.github.bispitalieri.biolaris-media",
+      "~/Library/Preferences/io.github.bispitalieri.biolaris-media.plist",
+      "~/Library/Saved Application State/io.github.bispitalieri.biolaris-media.savedState",
+      "~/Library/WebKit/io.github.bispitalieri.biolaris-media",
     ]
   end
   on_linux do
     version "{version}"
     sha256 "{checksums["linux"]}"
 
-    url "https://github.com/{REPOSITORY}/releases/download/v#{{version}}/biolaris-media_#{{version}}_linux-x86_64.AppImage"
+    url "https://github.com/{REPOSITORY}/releases/download/v#{{version}}/biolaris-media_#{{version}}_linux-amd64.AppImage"
     name "Biolaris Media"
     desc "Desktop media conversion and compression tools"
     homepage "https://github.com/{REPOSITORY}"
 
     depends_on arch: :x86_64
 
-    app_image "biolaris-media_#{{version}}_linux-x86_64.AppImage", target: "Biolaris-Media.AppImage"
+    app_image "biolaris-media_#{{version}}_linux-amd64.AppImage", target: "Biolaris-Media.AppImage"
   end
 end
 '''
