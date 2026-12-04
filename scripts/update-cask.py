@@ -132,7 +132,7 @@ def main():
     checksums = {}
     for architecture, suffix in (
         ("arm", "darwin-aarch64"),
-        ("intel", "darwin-x86_64"),
+        ("intel", "darwin-x64"),
         ("linux", "linux-x86_64"),
     ):
         extension = "AppImage" if architecture == "linux" else "dmg"
