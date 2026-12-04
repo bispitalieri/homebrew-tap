@@ -133,7 +133,7 @@ def main():
     for architecture, suffix in (
         ("arm", "darwin-aarch64"),
         ("intel", "darwin-x64"),
-        ("linux", "linux-x86_64"),
+        ("linux", "linux-amd64"),
     ):
         extension = "AppImage" if architecture == "linux" else "dmg"
         asset_name = f"biolaris-media_{version}_{suffix}.{extension}"
