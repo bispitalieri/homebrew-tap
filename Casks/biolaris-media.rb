@@ -2,9 +2,9 @@ cask "biolaris-media" do
   on_macos do
     arch arm: "aarch64", intel: "x64"
 
-    version "1.0.1"
-    sha256 arm:   "a22aa1d21283fb8e9c6aa28b4ac2fdc330ba33a5b81098046d7ec9f394cdee88",
-           intel: "0ee666000234f6c78b1b105a2b1c2f4b29c5d16c723fb56bfc6092c9db89fb2d"
+    version "1.1.5"
+    sha256 arm:   "70fa7e3d8dea56bc038fc63184cc828988825599dfe859ba9014aeaa4b6ec52d",
+           intel: "b2279b1b8bda6064dc70d3541c8ad6b42394ba71035a0ae1bfa3130629bf903b"
 
     url "https://github.com/bispitalieri/biolaris-media/releases/download/v#{version}/biolaris-media_#{version}_darwin-#{arch}.dmg"
     name "Biolaris Media"
@@ -38,8 +38,8 @@ cask "biolaris-media" do
     ]
   end
   on_linux do
-    version "1.0.1"
-    sha256 "f18599431b933a3a17a519b32b84307d2235d6a9d90649b218aff86869b06676"
+    version "1.1.5"
+    sha256 "70e687dc9d15f375682a7aea7a3d19391601c7ee13c92e6368acab541ce8a1c0"
 
     url "https://github.com/bispitalieri/biolaris-media/releases/download/v#{version}/biolaris-media_#{version}_linux-amd64.AppImage"
     name "Biolaris Media"
