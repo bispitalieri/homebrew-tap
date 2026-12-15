@@ -9,11 +9,11 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 
-REPOSITORY = "bispitalieri/biolaris-media"
+REPOSITORY = "bispitalieri/buvexa"
 RELEASE_API = f"https://api.github.com/repos/{REPOSITORY}/releases/latest"
 TAP_ROOT = Path(__file__).resolve().parents[1]
-CASK_PATH = TAP_ROOT / "Casks" / "biolaris-media.rb"
-USER_AGENT = "biolaris-media-homebrew-tap"
+CASK_PATH = TAP_ROOT / "Casks" / "buvexa.rb"
+USER_AGENT = "buvexa-homebrew-tap"
 
 
 def fetch_json(url):
@@ -50,7 +50,7 @@ def asset_checksum(asset, expected_name):
 
 
 def render_cask(version, checksums):
-    return f'''cask "biolaris-media" do
+    return f'''cask "buvexa" do
   on_macos do
     arch arm: "aarch64", intel: "x64"
 
@@ -58,9 +58,9 @@ def render_cask(version, checksums):
     sha256 arm:   "{checksums["arm"]}",
            intel: "{checksums["intel"]}"
 
-    url "https://github.com/{REPOSITORY}/releases/download/v#{{version}}/biolaris-media_#{{version}}_darwin-#{{arch}}.dmg"
-    name "Biolaris Media"
-    desc "Desktop media conversion and compression tools"
+    url "https://github.com/{REPOSITORY}/releases/download/v#{{version}}/buvexa_#{{version}}_darwin-#{{arch}}.dmg"
+    name "Buvexa"
+    desc "Desktop conversion and compression tools"
     homepage "https://github.com/{REPOSITORY}"
 
     livecheck do
@@ -70,37 +70,37 @@ def render_cask(version, checksums):
 
     auto_updates true
 
-    app "Biolaris Media.app"
+    app "Buvexa.app"
 
     uninstall_postflight_steps do
       run "/usr/bin/pkill",
-          args:         ["-f", "Biolaris Media.app"],
+          args:         ["-f", "Buvexa.app"],
           must_succeed: false
     end
 
-    uninstall quit:   "io.github.bispitalieri.biolaris-media",
-              delete: "~/Library/LaunchAgents/io.github.bispitalieri.biolaris-media.plist"
+    uninstall quit:   "io.github.bispitalieri.buvexa",
+              delete: "~/Library/LaunchAgents/io.github.bispitalieri.buvexa.plist"
 
     zap trash: [
-      "~/Library/Application Support/io.github.bispitalieri.biolaris-media",
-      "~/Library/Caches/io.github.bispitalieri.biolaris-media",
-      "~/Library/Preferences/io.github.bispitalieri.biolaris-media.plist",
-      "~/Library/Saved Application State/io.github.bispitalieri.biolaris-media.savedState",
-      "~/Library/WebKit/io.github.bispitalieri.biolaris-media",
+      "~/Library/Application Support/io.github.bispitalieri.buvexa",
+      "~/Library/Caches/io.github.bispitalieri.buvexa",
+      "~/Library/Preferences/io.github.bispitalieri.buvexa.plist",
+      "~/Library/Saved Application State/io.github.bispitalieri.buvexa.savedState",
+      "~/Library/WebKit/io.github.bispitalieri.buvexa",
     ]
   end
   on_linux do
     version "{version}"
     sha256 "{checksums["linux"]}"
 
-    url "https://github.com/{REPOSITORY}/releases/download/v#{{version}}/biolaris-media_#{{version}}_linux-amd64.AppImage"
-    name "Biolaris Media"
-    desc "Desktop media conversion and compression tools"
+    url "https://github.com/{REPOSITORY}/releases/download/v#{{version}}/buvexa_#{{version}}_linux-amd64.AppImage"
+    name "Buvexa"
+    desc "Desktop conversion and compression tools"
     homepage "https://github.com/{REPOSITORY}"
 
     depends_on arch: :x86_64
 
-    app_image "biolaris-media_#{{version}}_linux-amd64.AppImage", target: "Biolaris-Media.AppImage"
+    app_image "buvexa_#{{version}}_linux-amd64.AppImage", target: "Buvexa.AppImage"
   end
 end
 '''
@@ -136,7 +136,7 @@ def main():
         ("linux", "linux-amd64"),
     ):
         extension = "AppImage" if architecture == "linux" else "dmg"
-        asset_name = f"biolaris-media_{version}_{suffix}.{extension}"
+        asset_name = f"buvexa_{version}_{suffix}.{extension}"
         asset = assets.get(asset_name)
         if asset is None:
             raise ValueError(f"Release {tag} is missing required asset {asset_name}")
@@ -150,5 +150,5 @@ if __name__ == "__main__":
     try:
         main()
     except (HTTPError, URLError, TimeoutError, KeyError, ValueError) as error:
-        print(f"Unable to update Biolaris Media cask: {error}", file=sys.stderr)
+        print(f"Unable to update Buvexa cask: {error}", file=sys.stderr)
         raise SystemExit(1) from error

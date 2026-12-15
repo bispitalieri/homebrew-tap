@@ -1,8 +1,8 @@
-# Biolaris Media — Homebrew Tap
+# Buvexa — Homebrew Tap
 
-Install **Biolaris Media** using Homebrew on macOS and Linux.
+Install **Buvexa** using Homebrew on macOS and Linux.
 
-This repository provides the official Homebrew Cask for Biolaris Media. All application packages are downloaded directly from the official [Biolaris Media GitHub Releases](https://github.com/bispitalieri/biolaris-media/releases).
+This repository provides the official Homebrew Cask for Buvexa. All application packages are downloaded directly from the official [Buvexa GitHub Releases](https://github.com/bispitalieri/buvexa/releases).
 
 ## Requirements
 
@@ -12,7 +12,7 @@ This repository provides the official Homebrew Cask for Biolaris Media. All appl
 
 ## Installation
 
-### 1. Add the Biolaris tap
+### 1. Add the Buvexa tap
 
 ```sh
 brew tap bispitalieri/tap
@@ -26,12 +26,12 @@ Homebrew 6 and newer may require explicit trust before installing casks from thi
 brew trust bispitalieri/tap
 ```
 
-This authorizes Homebrew to load the Biolaris Media cask without granting trust to every package in the tap.
+This authorizes Homebrew to load the Buvexa cask without granting trust to every package in the tap.
 
-### 3. Install Biolaris Media
+### 3. Install Buvexa
 
 ```sh
-brew install --cask biolaris-media
+brew install --cask buvexa
 ```
 
 Homebrew automatically selects the appropriate package for your platform:
@@ -42,7 +42,7 @@ Homebrew automatically selects the appropriate package for your platform:
 | macOS Intel (x86_64) | DMG |
 | Linux x86_64 | AppImage |
 
-All packages are official release artifacts published in [GitHub Releases](https://github.com/bispitalieri/biolaris-media/releases).
+All packages are official release artifacts published in [GitHub Releases](https://github.com/bispitalieri/buvexa/releases).
 
 ## Updating
 
@@ -50,7 +50,7 @@ To update Homebrew's metadata and install the latest available version:
 
 ```sh
 brew update
-brew upgrade --cask biolaris-media
+brew upgrade --cask buvexa
 ```
 
 The cask is automatically maintained by a GitHub Actions workflow that:
@@ -65,18 +65,18 @@ No manual intervention or cross-repository credentials are required by the updat
 
 ## Uninstallation
 
-To uninstall Biolaris Media:
+To uninstall Buvexa:
 
 ```sh
-brew uninstall --cask biolaris-media
+brew uninstall --cask buvexa
 ```
 
 ### macOS: Remove application data
 
-To additionally remove Biolaris Media's application-specific support data, caches, preferences, saved window state, WebKit data, and launch-agent plist, run:
+To additionally remove Buvexa application-specific support data, caches, preferences, saved window state, WebKit data, and launch-agent plist, run:
 
 ```sh
-brew zap --cask biolaris-media
+brew zap --cask buvexa
 ```
 
 **Note:** `zap` removes additional application data that would normally be preserved during a regular uninstall.
@@ -94,36 +94,36 @@ User data stored outside the Homebrew prefix is left untouched.
 If Homebrew reports:
 
 ```text
-Error: Refusing to load cask bispitalieri/tap/biolaris-media from untrusted tap
+Error: Refusing to load cask bispitalieri/tap/buvexa from untrusted tap
 ```
 
 Run:
 
 ```sh
-brew trust --cask bispitalieri/tap/biolaris-media
+brew trust --cask bispitalieri/tap/buvexa
 ```
 
 Then retry the installation:
 
 ```sh
-brew install --cask biolaris-media
+brew install --cask buvexa
 ```
 
 ### macOS says the app is damaged or should be moved to the Trash
 
 Some macOS releases may block the app because the release is not signed or
-notarized. If you downloaded it from the official Biolaris Media GitHub
+notarized. If you downloaded it from the official Buvexa GitHub
 Releases page and trust it, reinstall without Homebrew's quarantine attribute:
 
 ```sh
-brew reinstall --cask --no-quarantine biolaris-media
+brew reinstall --cask --no-quarantine buvexa
 ```
 
 If the app is already installed, you can instead remove the quarantine
 attribute from that app only:
 
 ```sh
-xattr -dr com.apple.quarantine "/Applications/Biolaris Media.app"
+xattr -dr com.apple.quarantine "/Applications/Buvexa.app"
 ```
 
 If Homebrew installed the app somewhere other than `/Applications`, replace
@@ -133,7 +133,7 @@ quarantine check for this app; do not disable Gatekeeper system-wide.
 ### Check the installed version
 
 ```sh
-brew list --cask --versions biolaris-media
+brew list --cask --versions buvexa
 ```
 
 ### Refresh the tap
@@ -142,14 +142,14 @@ If the cask does not show the latest version:
 
 ```sh
 brew update
-brew upgrade --cask biolaris-media
+brew upgrade --cask buvexa
 ```
 
 ## Issues and Support
 
-For application bugs, feature requests, or general Biolaris Media support, please use the main repository:
+For application bugs, feature requests, or general Buvexa support, please use the main repository:
 
-- [Biolaris Media — Issues](https://github.com/bispitalieri/biolaris-media/issues)
+- [Buvexa — Issues](https://github.com/bispitalieri/buvexa/issues)
 
 For Homebrew-specific problems, such as incorrect checksums, installation failures, or cask configuration issues, please open an issue in this repository:
 
@@ -157,4 +157,4 @@ For Homebrew-specific problems, such as incorrect checksums, installation failur
 
 ## License
 
-Biolaris Media is distributed under the [AGPL-3.0-only license](https://github.com/bispitalieri/biolaris-media/blob/main/LICENSE).
+Buvexa is distributed under the [AGPL-3.0-only license](https://github.com/bispitalieri/buvexa/blob/main/LICENSE).

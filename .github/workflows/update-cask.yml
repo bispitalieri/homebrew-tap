@@ -1,4 +1,4 @@
-name: Update Biolaris Media Homebrew manifests
+name: Update Buvexa Homebrew manifests
 
 on:
   schedule:
@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: update-biolaris-media-cask
+  group: update-buvexa-cask
   cancel-in-progress: false
 
 jobs:
@@ -27,13 +27,13 @@ jobs:
 
       - name: Commit cask update
         run: |
-          if git diff --quiet -- Casks/biolaris-media.rb; then
+          if git diff --quiet -- Casks/buvexa.rb; then
             echo "The cask is already up to date."
             exit 0
           fi
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add Casks/biolaris-media.rb
-          git commit -m "Update Biolaris Media Homebrew manifests"
+          git add Casks/buvexa.rb
+          git commit -m "Update Buvexa Homebrew manifests"
           git push
