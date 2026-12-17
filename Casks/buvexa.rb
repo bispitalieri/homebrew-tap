@@ -2,13 +2,13 @@ cask "buvexa" do
   on_macos do
     arch arm: "aarch64", intel: "x64"
 
-    version "1.1.10"
-    sha256 arm:   "9038280f01a6f14f57e02d8bb9ed3438a848b2936372a9f09d38075056ccf34a",
-           intel: "813a94eed1bf0852a3184140cbad7c59a75e64cab2bcef1c5b4d6d687236916c"
+    version "1.1.11"
+    sha256 arm:   "15c2905f4ba8e5453587c1792c8adaac91c4f4ba209eeb02704111be2e767b75",
+           intel: "12d440a21241c0eab2c78bb8f2e9030cd9b630266cd8032eb19a1d0e7d1f7038"
 
     url "https://github.com/bispitalieri/buvexa/releases/download/v#{version}/buvexa_#{version}_darwin-#{arch}.dmg"
     name "Buvexa"
-    desc "Local-first conversion, image, audio, video, and PDF tools"
+    desc "Desktop conversion and compression tools"
     homepage "https://github.com/bispitalieri/buvexa"
 
     livecheck do
@@ -38,12 +38,12 @@ cask "buvexa" do
     ]
   end
   on_linux do
-    version "1.1.10"
-    sha256 "0bebdc71bf7d34cb9c4a89af96974b09bbdfd3de920d903624ffcbaff97015da"
+    version "1.1.11"
+    sha256 "bdc296824d96930019dd7b3baff60dc8d72e246e7ce77aa143f7095c583a5543"
 
     url "https://github.com/bispitalieri/buvexa/releases/download/v#{version}/buvexa_#{version}_linux-amd64.AppImage"
     name "Buvexa"
-    desc "Local-first media conversion, image, audio, video, and PDF tools"
+    desc "Desktop conversion and compression tools"
     homepage "https://github.com/bispitalieri/buvexa"
 
     depends_on arch: :x86_64
