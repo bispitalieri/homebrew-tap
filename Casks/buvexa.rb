@@ -2,9 +2,9 @@ cask "buvexa" do
   on_macos do
     arch arm: "aarch64", intel: "x64"
 
-    version "1.1.11"
-    sha256 arm:   "15c2905f4ba8e5453587c1792c8adaac91c4f4ba209eeb02704111be2e767b75",
-           intel: "12d440a21241c0eab2c78bb8f2e9030cd9b630266cd8032eb19a1d0e7d1f7038"
+    version "1.1.13"
+    sha256 arm:   "6b95963f4e5f954f2164695ac841c431a63ef082ec94d3dde953ef61b75b4156",
+           intel: "2962b201fbd6e8a947092729909e3bf81efe6a9c5c16c4b3d5fca39ac5e9cf17"
 
     url "https://github.com/bispitalieri/buvexa/releases/download/v#{version}/buvexa_#{version}_darwin-#{arch}.dmg"
     name "Buvexa"
@@ -38,8 +38,8 @@ cask "buvexa" do
     ]
   end
   on_linux do
-    version "1.1.11"
-    sha256 "bdc296824d96930019dd7b3baff60dc8d72e246e7ce77aa143f7095c583a5543"
+    version "1.1.13"
+    sha256 "5276c47e94450163ed0e377b3c1e4031a638be64443b141b4c9b530f1c8b9d24"
 
     url "https://github.com/bispitalieri/buvexa/releases/download/v#{version}/buvexa_#{version}_linux-amd64.AppImage"
     name "Buvexa"
